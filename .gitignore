@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+.venv/
+venv/
+
+# build output
+dist/
+
+# secrets — never commit your API keys
+.env
+.env.local
+.env.*.local
+
+# generated lead data
+leads.csv
+*.local.csv
+
+# python caches
+__pycache__/
+*.pyc
+
+# os / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
