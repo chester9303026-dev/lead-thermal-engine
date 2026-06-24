@@ -412,7 +412,7 @@ export default function App(){
                         {ph && <a className="btn" style={{textDecoration:"none"}} href={ph.tel}>Call</a>}
                         {ph && <a className="btn" style={{textDecoration:"none"}} href={ph.wa} target="_blank" rel="noreferrer">WhatsApp</a>}
                         <a className="btn" style={{textDecoration:"none"}} href={mapsUrl} target="_blank" rel="noreferrer">Google Maps</a>
-                        <a className="btn" style={{textDecoration:"none"}} href={igUrl} target="_blank" rel="noreferrer">Find Instagram</a>
+                        <a className="btn" style={{textDecoration:"none"}} href={igUrl} target="_blank" rel="noreferrer">{b.instagram ? "Instagram" : "Find Instagram"}</a>
                       </div>
                     </div>
                   </div>

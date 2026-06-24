@@ -27,7 +27,7 @@ Collector (Google Places)  ──▶  leads.csv  ──▶  Import into the app 
   - **Need** — no website, dead/missing Instagram, weak visuals.
   - **Fit (budget)** — multiple locations, premium pricing, already buys ads, strong traction (reviews/rating).
 - **🤖 AI openers** — a short, human, non-spammy first message tailored to each lead's exact signals (powered by Claude). Falls back to a solid template if no AI key is set.
-- **📞 One-click outreach** — phone, **Call**, **WhatsApp**, **Google Maps**, and **Find Instagram** links right in each lead's card.
+- **📞 One-click outreach** — phone, **Call**, **WhatsApp**, **Google Maps**, and **Instagram** (real handle auto-detected when available, search otherwise) right in each lead's card.
 - **📥 CSV import / export** — import your collected leads, export the ranked list with messages.
 - **🌍 Multi-language openers** — English, Español, Українська.
 - **🔐 Keys stay server-side** — your Anthropic key never reaches the browser (a tiny local proxy holds it).

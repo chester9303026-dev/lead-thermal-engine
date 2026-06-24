@@ -101,6 +101,12 @@ REGION     = "ca"     # bias toward this country (ISO code)
 MAX_PAGES  = 3        # 1 page = 20 results; max 3 (=60) per query
 OUTPUT     = "leads.csv"
 
+# Try to find each business's REAL Instagram (free — no Google cost):
+#   • if their Google "website" is already an Instagram / link-in-bio page, grab the handle
+#   • if they have a real website, fetch it once and look for an instagram.com link
+# Set False for faster runs (the app's "Find Instagram" search still works as fallback).
+ENRICH_IG_FROM_SITE = True
+
 # ----------------------------------------------------------------------------
 # Internals
 # ----------------------------------------------------------------------------
@@ -174,6 +180,40 @@ def normalize_name(name):
     return re.sub(r"\s+", " ", n).strip()
 
 
+# Hosts that mean "this isn't a real website, it's a social / link-in-bio page".
+SOCIAL_HOSTS = ("instagram.com", "facebook.com", "fb.com", "fb.me", "m.me",
+                "linktr.ee", "linktree", "tiktok.com", "wa.me", "t.me",
+                "x.com", "twitter.com", "beacons.ai", "linkin.bio")
+IG_SKIP = {"p", "reel", "reels", "explore", "stories", "tv", "accounts", "about"}
+
+
+def insta_handle(url):
+    """Extract an Instagram handle from a URL, or '' if it isn't one."""
+    m = re.search(r"instagram\.com/+([A-Za-z0-9_.]+)", url or "")
+    if not m:
+        return ""
+    h = m.group(1).strip(" /.")
+    return "" if h.lower() in IG_SKIP else h
+
+
+def is_real_website(url):
+    """True for a genuine site — not just a social / link-in-bio page used as the 'website'."""
+    u = (url or "").lower()
+    return bool(u) and not any(host in u for host in SOCIAL_HOSTS)
+
+
+def instagram_from_site(url):
+    """Fetch a business website once and pull the first Instagram handle it links to."""
+    try:
+        r = requests.get(url, timeout=6,
+                         headers={"User-Agent": "Mozilla/5.0 (LeadThermalEngine)"})
+        if r.status_code == 200:
+            return insta_handle(r.text)
+    except requests.RequestException:
+        pass
+    return ""
+
+
 def collect():
     if not API_KEY:
         sys.exit("ERROR: set GOOGLE_MAPS_API_KEY in your environment first.")
@@ -191,11 +231,16 @@ def collect():
                     pid = p.get("id")
                     if not pid or pid in seen:
                         continue
+                    site = p.get("websiteUri", "")
+                    real_site = is_real_website(site)
+                    ig = insta_handle(site)               # is the "website" itself an IG link?
+                    if ENRICH_IG_FROM_SITE and not ig and real_site:
+                        ig = instagram_from_site(site)    # else peek at the real site for one
                     seen[pid] = {
                         "name": p.get("displayName", {}).get("text", ""),
                         "city": get_city(p),
-                        "has_website": "yes" if p.get("websiteUri") else "no",
-                        "instagram": "",
+                        "has_website": "yes" if real_site else "no",
+                        "instagram": ig,
                         "ig_followers": "",
                         "ig_last_post_days": "",
                         "num_locations": 1,
