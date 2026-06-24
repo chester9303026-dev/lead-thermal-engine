@@ -56,6 +56,16 @@ Lead Thermal Engine — це інструмент для генерації лі
 
 ## 🚀 Встановлення
 
+### ⚡ Одна команда (рекомендовано)
+```bash
+npm run setup
+```
+Копіює `.env.example` → `.env`, ставить Node + Python залежності та створює Python-venv.
+Далі впиши ключі в `.env` (нижче) і запусти `npm run dev`.
+> macOS / Linux (bash). На Windows — Git Bash / WSL або ручні кроки нижче.
+
+### Або вручну
+
 ### 1. Налаштуй ключі
 ```bash
 cp .env.example .env

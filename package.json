@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "setup": "bash setup.sh",
     "web": "vite",
     "proxy": "node server.js",
     "dev": "concurrently -n web,proxy -c cyan,magenta \"npm:web\" \"npm:proxy\"",

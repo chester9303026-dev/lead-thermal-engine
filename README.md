@@ -56,6 +56,16 @@ Collector (Google Places)  ──▶  leads.csv  ──▶  Import into the app 
 
 ## 🚀 Setup
 
+### ⚡ One command (recommended)
+```bash
+npm run setup
+```
+Copies `.env.example` → `.env`, installs Node + Python dependencies, and creates the Python venv.
+Then add your keys to `.env` (see below) and run `npm run dev`.
+> macOS / Linux (bash). On Windows, use Git Bash / WSL, or follow the manual steps below.
+
+### Or set it up manually
+
 ### 1. Configure your keys
 ```bash
 cp .env.example .env
