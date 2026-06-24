@@ -17,6 +17,8 @@ single one.
 Collector (Google Places)  ──▶  leads.csv  ──▶  Import into the app  ──▶  Ranked leads + AI openers
 ```
 
+![Lead Thermal Engine — local businesses ranked by need × budget, hottest first](docs/screenshot.png)
+
 ---
 
 ## ✨ Features
