@@ -1,5 +1,7 @@
 # 🔥 Lead Thermal Engine
 
+**🌐 English · [Українська](README.uk.md)**
+
 **Find local businesses that need a design studio — and write each one a targeted opener.**
 
 Lead Thermal Engine is a two-part lead-generation tool for design / advertising / marketing
@@ -25,7 +27,7 @@ Collector (Google Places)  ──▶  leads.csv  ──▶  Import into the app 
 - **🤖 AI openers** — a short, human, non-spammy first message tailored to each lead's exact signals (powered by Claude). Falls back to a solid template if no AI key is set.
 - **📞 One-click outreach** — phone, **Call**, **WhatsApp**, **Google Maps**, and **Find Instagram** links right in each lead's card.
 - **📥 CSV import / export** — import your collected leads, export the ranked list with messages.
-- **🌍 Multi-language openers** — English, Español, Русский, Українська.
+- **🌍 Multi-language openers** — English, Español, Українська.
 - **🔐 Keys stay server-side** — your Anthropic key never reaches the browser (a tiny local proxy holds it).
 
 ---

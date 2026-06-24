@@ -200,7 +200,7 @@ const BAND = {
 };
 
 /* ------------------------ outreach fallback ----------------------- */
-const LANGS = { es:"Español", en:"English", ru:"Русский", uk:"Українська" };
+const LANGS = { en:"English", es:"Español", uk:"Українська" };
 
 function fallbackMsg(b, s, lang){
   const n = b.name;
@@ -208,10 +208,9 @@ function fallbackMsg(b, s, lang){
   const t = {
     es:`Hola, equipo de ${n}. Vi vuestra ficha y los servicios tienen muy buena pinta — lo que más me llamó la atención fue ${a}. Trabajo con estudios de bienestar montando webs y llevando Instagram para que el escaparate online esté a la altura del servicio real. ¿Os vendría bien que os pase un mini-diagnóstico gratuito con 2-3 ideas concretas?`,
     en:`Hi ${n} team — I came across your listing and the service looks great; the thing that stood out to me was ${a}. I help wellness studios with websites and Instagram so the online side matches the quality of the actual service. Want me to send over a quick free audit with 2-3 specific ideas?`,
-    ru:`Здравствуйте, команда ${n}. Наткнулась на вас — услуги выглядят отлично, но в глаза бросилось: ${a}. Я помогаю wellness-студиям с сайтами и Instagram, чтобы онлайн-витрина была на уровне самого сервиса. Прислать бесплатный мини-разбор с 2-3 конкретными идеями?`,
     uk:`Вітаю, команда ${n}. Натрапила на вас — послуги виглядають чудово, але впало в око: ${a}. Я допомагаю wellness-студіям із сайтами та Instagram, щоб онлайн-вітрина була на рівні самого сервісу. Надіслати безкоштовний міні-розбір із 2-3 конкретними ідеями?`,
   };
-  return t[lang] || t.es;
+  return t[lang] || t.en;
 }
 
 async function generateMsg(b, s, lang){
